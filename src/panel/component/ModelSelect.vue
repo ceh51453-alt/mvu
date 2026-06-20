@@ -15,16 +15,16 @@
                 v-model="selected"
                 class="text_pole"
                 :disabled="models.length === 0"
-                aria-label="模型列表"
+                aria-label="Danh sách mô hình"
             >
-                <option value="">（从列表选择）</option>
+                <option value="">(Chọn từ danh sách)</option>
                 <option v-for="model in models" :key="model" :value="model">{{ model }}</option>
             </select>
 
             <input
                 class="mvu-model-select__btn menu_button menu_button_icon interactable"
                 type="button"
-                :value="loading ? '获取中…' : '获取模型'"
+                :value="loading ? 'Đang lấy…' : 'Lấy model'"
                 :disabled="loading"
                 @click="refresh"
             />
@@ -79,10 +79,10 @@ async function refresh() {
             : '';
 
         if (models.value.length === 0) {
-            toastr.warning('模型列表为空或获取失败', '[MVU]获取模型列表');
+            toastr.warning('Danh sách mô hình trống hoặc lấy thất bại', '[MVU] Lấy danh sách mô hình');
         }
     } catch (error) {
-        toastr.error(String((error as Error)?.message ?? error), '[MVU]获取模型列表失败');
+        toastr.error(String((error as Error)?.message ?? error), '[MVU] Lấy danh sách mô hình thất bại');
     } finally {
         loading.value = false;
     }

@@ -1,26 +1,26 @@
-# 破限方案
+# Phương án Jailbreak (Phá giới hạn)
 
-## 使用内置破限
+## Sử dụng Jailbreak tích hợp sẵn
 
-负责变量更新的 AI 将由 MVU 内置的提示词破限.
+AI phụ trách cập nhật biến sẽ sử dụng prompt Jailbreak tích hợp sẵn của MVU.
 
-感谢 @离 提供的破限提示词。主要面向 Gemini/Claude，对其他模型亦有一定的效力。
+Cảm ơn bạn @离 đã cung cấp prompt Jailbreak này. Hướng tới chính là Gemini/Claude, nhưng cũng có tác dụng nhất định đối với các mô hình khác.
 
-## 使用当前预设
+## Sử dụng Preset hiện tại
 
-负责变量更新的 AI 将收到预设提示词, 被预设破限.
+AI phụ trách cập nhật biến sẽ nhận được các prompt từ preset hiện tại của bạn và bị chi phối bởi cấu hình Jailbreak của preset đó.
 
-但是预设往往规定了写作任务，因此负责变量更新的 AI 可能会选择继续剧情而不是直接更新变量, 导致其实是在推进剧情的同时分析了变量——变量的更新结果实际上是属于未来剧情的, 与当前回复并不吻合.
+Tuy nhiên, do preset thường quy định các nhiệm vụ viết truyện, AI phụ trách cập nhật biến có thể sẽ chọn viết tiếp cốt truyện thay vì trực tiếp cập nhật biến. Điều này dẫn đến việc AI vừa viết tiếp cốt truyện vừa phân tích biến — kết quả cập nhật biến khi đó thực chất thuộc về cốt truyện của tương lai, không khớp với câu thoại phản hồi hiện tại.
 
-## 使用其他预设
+## Sử dụng Preset khác
 
-负责变量更新的 AI 将收到你指定的已保存 preset 的提示词顺序和条目内容.
+AI phụ trách cập nhật biến sẽ nhận được thứ tự prompt và nội dung các mục từ preset đã lưu mà bạn chỉ định.
 
-这个模式不会切换 SillyTavern 当前正在使用的 preset，因此不会触发 preset 切换带来的连接、回调和聊天重载开销。
+Chế độ này không chuyển đổi preset đang hoạt động trong SillyTavern, do đó tránh được các chi phí kết nối, callback và tải lại lịch sử chat do chuyển đổi preset gây ra.
 
-需要注意：
+Cần lưu ý:
 
-- 这里读取的是“已保存的 preset 内容”，不是当前面板上尚未保存的 `in_use` 临时修改。
-- regex 仍然沿用当前环境，不会改成目标 preset 的 regex。
-- 如果你选择“自定义”模型来源，则 API 地址、模型名和温度等自定义请求参数仍以 MVU 面板中的额外模型配置为准。
-- 这里只会应用该预设的提示词，如果本预设包含额外的自定义脚本，则不会生效。预设中的 api 相关配置亦不会生效。
+- Dữ liệu được đọc ở đây là "nội dung preset đã lưu", không phải là các chỉnh sửa tạm thời chưa được lưu (`in_use`) trên bảng điều khiển hiện tại.
+- Biểu thức chính quy (regex) vẫn sử dụng regex của môi trường hiện tại, không chuyển sang regex của preset đích.
+- Nếu bạn chọn nguồn mô hình là "Tự định nghĩa", các tham số yêu cầu tùy chỉnh như địa chỉ API, tên mô hình và nhiệt độ vẫn sẽ tuân theo cấu hình mô hình phụ trong bảng điều khiển MVU.
+- Ở đây chỉ áp dụng các prompt của preset đó. Nếu preset đó chứa các script tùy chỉnh bổ sung, chúng sẽ không có hiệu lực. Các cấu hình liên quan đến API trong preset đó cũng sẽ không có hiệu lực.

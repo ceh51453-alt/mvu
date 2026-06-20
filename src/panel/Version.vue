@@ -1,5 +1,5 @@
 <template>
-    <Section label="当前版本">
+    <Section label="Phiên bản hiện tại">
         <template #content>
             <span> {{ build_date }} ({{ commit_id }}) </span>
         </template>

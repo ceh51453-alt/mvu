@@ -1,5 +1,5 @@
 <template>
-    <Section label="修复按钮">
+    <Section label="Nút sửa lỗi">
         <template #content>
             <div class="mvu-button-wrap">
                 <div

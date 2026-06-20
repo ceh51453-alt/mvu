@@ -1,1 +1,1 @@
-如果你在使用部分老卡，会使用到 sendas 消息，并依赖于 mvu，请勾选此项。
+Nếu bạn đang sử dụng một số thẻ (card) cũ có dùng tin nhắn sendas và phụ thuộc vào mvu, hãy tích chọn mục này.

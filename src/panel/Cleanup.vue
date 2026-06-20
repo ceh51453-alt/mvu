@@ -1,12 +1,12 @@
 <template>
-    <Section label="自动清理变量">
+    <Section label="Tự động dọn dẹp biến">
         <template #content>
             <Checkbox v-model="store.settings.自动清理变量.启用">
-                <span>启用自动清理变量</span>
+                <span>Kích hoạt tự động dọn dẹp biến</span>
             </Checkbox>
 
-            <Detail title="清理策略">
-                <Field id="mvu_snapshot_keep_interval" label="快照保留间隔">
+            <Detail title="Chiến lược dọn dẹp">
+                <Field id="mvu_snapshot_keep_interval" label="Khoảng cách giữ lại bản chụp (snapshot)">
                     <input
                         id="mvu_snapshot_keep_interval"
                         v-model.number="store.settings.自动清理变量.快照保留间隔"
@@ -18,7 +18,7 @@
                     />
                 </Field>
 
-                <Field id="mvu_keep_recent_floors" label="要保留变量的最近楼层数">
+                <Field id="mvu_keep_recent_floors" label="Số tầng gần nhất muốn giữ lại biến">
                     <input
                         id="mvu_keep_recent_floors"
                         v-model.number="store.settings.自动清理变量.要保留变量的最近楼层数"
@@ -30,7 +30,7 @@
                     />
                 </Field>
 
-                <Field id="mvu_restore_recent_floors" label="触发恢复变量的最近楼层数">
+                <Field id="mvu_restore_recent_floors" label="Số tầng gần nhất kích hoạt phục hồi biến">
                     <input
                         id="mvu_restore_recent_floors"
                         v-model.number="store.settings.自动清理变量.触发恢复变量的最近楼层数"

@@ -277,9 +277,9 @@ export function registerFunction() {
 
     registerFunctionTool({
         name: MVU_FUNCTION_NAME,
-        displayName: 'MVU update',
+        displayName: 'Cập nhật MVU',
         stealth: true,
-        description: 'use this tool to UpdateVariable.',
+        description: 'Công cụ cập nhật biến MVU (UpdateVariable).',
         parameters: mvu_update_schema,
         shouldRegister: () => {
             const store = useDataStore();
@@ -452,14 +452,14 @@ export function extractFromToolCall(tool_calls: ToolCallBatches | undefined): st
             try {
                 const json_patch = normalizeJsonPatchPayload(json.delta);
                 if (!json_patch) {
-                    throw new Error(`不是有效的 json patch`);
+                    throw new Error(`không phải json patch hợp lệ`);
                 }
                 json.delta = json_patch;
                 result += `<JSONPatch>\n${json.delta}\n</JSONPatch>\n`;
             } catch (error) {
                 if (json_patch_match) {
                     console.error(
-                        `[MVU额外模型解析]无法解析的变量更新块。 ${json.delta}, 错误 ${error}`
+                        `[MVU Phân tích Mô hình Phụ] Không thể phân tích khối cập nhật biến: ${json.delta}. Lỗi: ${error}`
                     );
                     return null;
                 }
@@ -478,7 +478,7 @@ export function extractFromToolCall(tool_calls: ToolCallBatches | undefined): st
             return result;
         }
     } catch (e) {
-        console.log(`[MVU额外模型解析]函数调用结果解析失败, ${e}`);
+        console.log(`[MVU Phân tích Mô hình Phụ] Phân tích kết quả gọi hàm thất bại: ${e}`);
     }
     return null;
 }
@@ -506,7 +506,7 @@ export function extractFromFormattedOutput(result: string | GenerateToolCallResu
             : (_.get(parsed, 'analysis') ?? _.get(parsed, 'analyze') ?? '');
         return formatJsonPatchUpdate(analysis, json_patch);
     } catch (error) {
-        console.error(`[MVU额外模型解析]格式化输出解析失败。 ${content}, 错误 ${error}`);
+        console.error(`[MVU Phân tích Mô hình Phụ] Phân tích đầu ra định dạng thất bại: ${content}. Lỗi: ${error}`);
         return null;
     }
 }

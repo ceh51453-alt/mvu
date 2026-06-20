@@ -109,8 +109,8 @@ export async function invokeExtraModelWithStrategy(): Promise<string | null> {
                 for (let i = 0; i < store.settings.额外模型解析配置.请求次数; i++) {
                     if (store.settings.通知.额外模型解析中) {
                         toastr.info(
-                            `${i === 0 ? '' : ` 重试 ${i}/3`}`,
-                            '[MVU额外模型解析]变量更新中'
+                            `${i === 0 ? '' : ` Thử lại ${i}/3`}`,
+                            '[MVU Phân tích Mô hình Phụ] Đang cập nhật biến'
                         );
                     }
                     const { result, is_manual_canceled } = await safeInvoke();
@@ -126,14 +126,14 @@ export async function invokeExtraModelWithStrategy(): Promise<string | null> {
             case '同时请求多次':
                 if (store.settings.通知.额外模型解析中) {
                     toastr.info(
-                        `将同时请求 ${store.settings.额外模型解析配置.请求次数} 次AI回复以提高成功率...`,
-                        '[MVU额外模型解析]变量更新中'
+                        `Sẽ gửi đồng thời ${store.settings.额外模型解析配置.请求次数} yêu cầu phản hồi để tăng tỷ lệ thành công...`,
+                        '[MVU Phân tích Mô hình Phụ] Đang cập nhật biến'
                     );
                 }
                 return concurrentInvoke(store.settings.额外模型解析配置.请求次数);
             case '先请求一次, 失败后再同时请求多次':
                 if (store.settings.通知.额外模型解析中) {
-                    toastr.info(`将先请求一次尝试是否能成功...`, '[MVU额外模型解析]变量更新中');
+                    toastr.info(`Sẽ gửi trước một yêu cầu thử xem có thành công không...`, '[MVU Phân tích Mô hình Phụ] Đang cập nhật biến');
                 }
                 {
                     const { result, is_manual_canceled } = await safeInvoke();
@@ -147,8 +147,8 @@ export async function invokeExtraModelWithStrategy(): Promise<string | null> {
                 }
                 if (store.settings.通知.额外模型解析中) {
                     toastr.info(
-                        `首次请求失败, 将同时请求 ${store.settings.额外模型解析配置.请求次数 - 1} 次AI回复以提高成功率...`,
-                        '[MVU额外模型解析]变量更新中'
+                        `Yêu cầu đầu tiên thất bại, sẽ gửi đồng thời ${store.settings.额外模型解析配置.请求次数 - 1} yêu cầu phản hồi để tăng tỷ lệ thành công...`,
+                        '[MVU Phân tích Mô hình Phụ] Đang cập nhật biến'
                     );
                 }
                 return concurrentInvoke(store.settings.额外模型解析配置.请求次数 - 1);
@@ -180,7 +180,7 @@ async function invokeExtraModel(generation_id?: string, batch_id?: string): Prom
         if (!tag) {
             throw new Error(
                 literalYamlify({
-                    ['[MVU额外模型解析]没有能从回复中找到<UpdateVariable>标签']: result,
+                    ['[MVU Phân tích Mô hình Phụ] Không thể tìm thấy thẻ <UpdateVariable> trong phản hồi']: result,
                 })
             );
         }
@@ -203,7 +203,7 @@ async function invokeExtraModel(generation_id?: string, batch_id?: string): Prom
 
         throw new Error(
             literalYamlify({
-                ['[MVU额外模型解析]从回复找到了<UpdateVariable>标签，但其内的更新命令无效']: result,
+                ['[MVU Phân tích Mô hình Phụ] Tìm thấy thẻ <UpdateVariable> nhưng lệnh cập nhật bên trong không hợp lệ']: result,
             })
         );
     } finally {
@@ -258,11 +258,15 @@ async function requestReply(generation_id?: string, batch_id?: string): Promise<
     const store = useDataStore();
     const response_format = store.settings.额外模型解析配置.应答格式;
 
-    const config: GenerateRawConfig = {
+    const config: GenerateRawConfig & Record<string, any> = {
         user_input: '遵循<must>指令',
         max_chat_history: store.settings.额外模型解析配置.max_chat_history,
         should_stream: store.settings.额外模型解析配置.兼容假流式,
         generation_id,
+        is_extra: true,
+        is_extension: true,
+        is_mvu: true,
+        type: 'extra',
     };
     if (store.settings.额外模型解析配置.模型来源 === '自定义') {
         const unset_if_equal = (value: number, expected: number) =>

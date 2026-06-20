@@ -1,7 +1,7 @@
 <template>
     <div v-if="store.should_enable" class="inline-drawer">
         <div class="inline-drawer-toggle inline-drawer-header">
-            <b>MVU 变量框架</b>
+            <b>Khung biến MVU</b>
             <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
         </div>
 

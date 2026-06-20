@@ -1,5 +1,5 @@
 <template>
-    <Section label="变量更新方式">
+    <Section label="Phương thức cập nhật biến">
         <template #label-suffix>
             <HelpIcon :help="update_method_help" />
         </template>

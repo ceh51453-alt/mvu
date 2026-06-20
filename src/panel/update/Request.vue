@@ -1,20 +1,20 @@
 <template>
-    <Detail title="请求策略">
-        <Field label="请求方式">
+    <Detail title="Chiến lược gửi yêu cầu">
+        <Field label="Phương thức gửi yêu cầu">
             <template #label-suffix>
                 <HelpIcon :help="request_method_help" />
             </template>
             <Select
                 v-model="store.settings.额外模型解析配置.请求方式"
                 :options="[
-                    '依次请求，失败后重试',
-                    '同时请求多次',
-                    '先请求一次, 失败后再同时请求多次',
+                    { value: '依次请求，失败后重试', label: 'Gửi lần lượt, thử lại nếu thất bại' },
+                    { value: '同时请求多次', label: 'Gửi đồng thời nhiều lần' },
+                    { value: '先请求一次, 失败后再同时请求多次', label: 'Thử trước một lần, thất bại thì gửi đồng thời nhiều lần' }
                 ]"
             />
         </Field>
 
-        <Field label="请求次数">
+        <Field label="Số lần gửi yêu cầu">
             <RangeNumber
                 v-model="store.settings.额外模型解析配置.请求次数"
                 :min="
@@ -27,14 +27,14 @@
             />
         </Field>
 
-        <Field label="自动请求">
+        <Field label="Tự động gửi yêu cầu">
             <template #label-suffix>
                 <HelpIcon
-                    help="如果关闭, 当 AI 回复完成时将不再自动触发额外模型解析, 而是需要你主动点击`重试额外模型解析`按钮才会进行解析工作并添加状态栏占位符 `<StatusPlaceHolderImpl/>`"
+                    help="Nếu tắt, khi AI hoàn thành phản hồi sẽ không tự động kích hoạt phân tích mô hình phụ nữa. Thay vào đó, bạn cần phải nhấp thủ công vào nút 'Thử lại phân tích mô hình phụ' để tiến hành phân tích và thêm thẻ giữ chỗ thanh trạng thái '<StatusPlaceHolderImpl/>'"
                 />
             </template>
             <Checkbox v-model="store.settings.额外模型解析配置.启用自动请求">
-                <span>启用</span>
+                <span>Kích hoạt</span>
             </Checkbox>
         </Field>
     </Detail>
@@ -59,8 +59,8 @@ watch(
     value => {
         if (value !== '依次请求，失败后重试' && compare(store.versions.tavernhelper, '4.4.3', '<')) {
             toastr.warning(
-                '请升级酒馆助手到 4.4.3 或更高版本，否则批量请求功能可能让预设的「流式传输」设置失效',
-                '[MVU]批量请求可能有问题',
+                'Vui lòng nâng cấp TavernHelper lên phiên bản 4.4.3 hoặc cao hơn, nếu không tính năng gửi yêu cầu đồng thời có thể làm mất tác dụng của thiết lập truyền luồng (stream) của preset.',
+                '[MVU] Gửi yêu cầu đồng thời có thể xảy ra sự cố',
                 {
                     timeOut: 5000,
                 }

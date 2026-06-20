@@ -1,13 +1,16 @@
 <template>
-    <Detail title="模型来源">
+    <Detail title="Nguồn mô hình">
         <Select
             v-model="store.settings.额外模型解析配置.模型来源"
-            :options="['与插头相同', '自定义']"
+            :options="[
+                { value: '与插头相同', label: 'Giống API chính (Plugin)' },
+                { value: '自定义', label: 'Tự định nghĩa (Custom)' }
+            ]"
         />
 
         <template v-if="store.settings.额外模型解析配置.模型来源 === '自定义'">
             <div class="mvu-field-grid">
-                <Field label="API 地址">
+                <Field label="Địa chỉ API (URL)">
                     <input
                         v-model="store.settings.额外模型解析配置.api地址"
                         type="text"
@@ -16,27 +19,27 @@
                     />
                 </Field>
 
-                <Field label="API 密钥">
+                <Field label="Khóa API (Key)">
                     <input
                         v-model="store.settings.额外模型解析配置.密钥"
                         type="password"
                         class="text_pole"
-                        placeholder="留空表示无需密钥"
+                        placeholder="Để trống nếu không cần API Key"
                     />
                 </Field>
 
-                <Field label="模型名称">
+                <Field label="Tên mô hình (Model)">
                     <ModelSelect />
                 </Field>
             </div>
 
-            <Detail title="高级参数">
+            <Detail title="Tham số nâng cao">
                 <div v-if="!additional_extra_configuration_supported" class="mvu-note">
-                    ⚠️酒馆助手版本过低，不支持以下配置
+                    ⚠️ Phiên bản SillyTavern Helper quá thấp, không hỗ trợ cấu hình dưới đây
                 </div>
 
                 <div class="mvu-field-grid">
-                    <Field label="最大回复 token">
+                    <Field label="Token phản hồi tối đa">
                         <input
                             v-model.number="store.settings.额外模型解析配置.最大回复token数"
                             :disabled="!additional_extra_configuration_supported"
@@ -48,7 +51,7 @@
                         />
                     </Field>
 
-                    <Field label="聊天历史条数">
+                    <Field label="Số lượng lịch sử trò chuyện">
                         <RangeNumber
                             v-model="store.settings.额外模型解析配置.max_chat_history"
                             :disabled="!additional_extra_configuration_supported"
@@ -58,7 +61,7 @@
                         />
                     </Field>
 
-                    <Field label="温度">
+                    <Field label="Nhiệt độ (Temperature)">
                         <RangeNumber
                             v-model="store.settings.额外模型解析配置.温度"
                             :disabled="!additional_extra_configuration_supported"
@@ -68,7 +71,7 @@
                         />
                     </Field>
 
-                    <Field label="频率惩罚">
+                    <Field label="Phạt tần suất (Frequency Penalty)">
                         <RangeNumber
                             v-model="store.settings.额外模型解析配置.频率惩罚"
                             :disabled="!additional_extra_configuration_supported"
@@ -78,7 +81,7 @@
                         />
                     </Field>
 
-                    <Field label="存在惩罚">
+                    <Field label="Phạt sự hiện diện (Presence Penalty)">
                         <RangeNumber
                             v-model="store.settings.额外模型解析配置.存在惩罚"
                             :disabled="!additional_extra_configuration_supported"

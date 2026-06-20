@@ -1,5 +1,8 @@
 <template>
-    <Select v-model="store.settings.更新方式" :options="['随AI输出', '额外模型解析']" />
+    <Select v-model="store.settings.更新方式" :options="[
+        { value: '随AI输出', label: 'Theo đầu ra AI' },
+        { value: '额外模型解析', label: 'Phân tích mô hình phụ (Khuyên dùng)' }
+    ]" />
 
     <template
         v-if="
@@ -9,8 +12,8 @@
         <div class="mvu-warning">
             <span class="mvu-warning__icon">ℹ️</span>
             <span class="mvu-warning__text">
-                世界书 [{{ store.runtimes.unsupported_warnings }}] 未适配额外模型解析, 视为
-                [mvu_plot] 条目 (只会发给剧情 AI、不会发给变量更新 AI).
+                Lorebook [{{ store.runtimes.unsupported_warnings }}] chưa tương thích với phân tích mô hình phụ, được xem là mục
+                [mvu_plot] (chỉ gửi cho AI cốt truyện, không gửi cho AI cập nhật biến).
                 <HelpIcon :help="update_method_help" />
             </span>
         </div>

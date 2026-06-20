@@ -1,22 +1,21 @@
-# 变量更新方式
+# Cách cập nhật biến
 
-为了让剧情模型更专注于剧情, 你可以选择变量更新的方式.
+Để giúp mô hình tập trung hơn vào cốt truyện (plot), bạn có thể lựa chọn cách thức cập nhật biến.
 
-## 随 AI 输出
+## Theo đầu ra của AI
 
-世界书条目会按酒馆的正常逻辑发给 AI, 因此 AI 将会在回复时输出变量更新分析及更新命令, 进而更新变量.
+Các mục Lorebook (Thế giới thư) sẽ được gửi cho AI theo logic thông thường của SillyTavern. Do đó, AI sẽ tự động phân tích và đưa ra các lệnh cập nhật biến ngay trong nội dung phản hồi của mình, từ đó tiến hành cập nhật biến.
 
-## 额外模型解析
+## Phân tích mô hình phụ (Extra Model)
 
-这个更新方式将 AI 请求拆分: 先由一个 AI 专门输出剧情, 再由一个 AI 专门解析剧情来更新变量.
+Cách cập nhật này chia nhỏ yêu cầu AI thành hai bước: Đầu tiên, một AI chuyên trách sẽ xuất nội dung câu chuyện (plot), sau đó một AI phụ khác sẽ chuyên phân tích nội dung đó để cập nhật biến.
 
-为了做到拆分, 世界书条目会先被筛选, 再按酒馆的正常逻辑发给 AI:
+Để thực hiện chia nhỏ này, các mục Lorebook sẽ được lọc trước khi gửi cho AI theo logic chuẩn:
 
-- 名字里带有 `[mvu_plot]` 的条目只会发给输出剧情 AI;
-- 名字里带有 `[mvu_update]` 的条目只会发给更新变量 AI;
-- 名字中既没有 `[mvu_plot]` 也没有 `[mvu_update]` 的条目将会发送给两个 AI.
+- Các mục có tên chứa `[mvu_plot]` sẽ chỉ được gửi cho AI viết cốt truyện;
+- Các mục có tên chứa `[mvu_update]` sẽ chỉ được gửi cho AI phân tích cập nhật biến;
+- Các mục không chứa `[mvu_plot]` cũng như `[mvu_update]` sẽ được gửi cho cả hai AI.
 
-可见, 这需要 MVU 角色卡世界书适配地为条目名字添加 `[mvu_plot]` 或 `[mvu_update]`.
+Như bạn thấy, điều này yêu cầu Lorebook của thẻ nhân vật MVU phải được điều chỉnh bằng cách thêm tiền tố tương ứng `[mvu_plot]` hoặc `[mvu_update]` vào tên các mục.
 
-最新的
-[MVU 教程](https://stagedog.github.io/络络/教程/手写mvu变量卡/)所制作出的角色卡会直接适配额外模型解析, 你也可以阅读该教程来为旧角色卡适配.
+Thẻ nhân vật được làm theo [Hướng dẫn MVU](https://stagedog.github.io/络络/教程/手写mvu变量卡/) mới nhất sẽ tự động tương thích với phương thức Phân tích mô hình phụ này. Bạn cũng có thể đọc hướng dẫn đó để điều chỉnh lại cho các thẻ nhân vật cũ.

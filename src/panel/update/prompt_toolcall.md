@@ -1,12 +1,9 @@
-# 应答格式
+# Định dạng phản hồi
 
-控制额外模型解析请求对 AI 渠道的能力要求, 以及变量更新结果的稳定程度。
+Kiểm soát các yêu cầu về khả năng của nhà cung cấp API đối với mô hình phụ, cũng như độ ổn định của kết quả cập nhật biến.
 
-- **聊天消息**: 兼容性最好, 不要求提供商支持额外能力。稳定性取决于模型是否能按提示词输出正确格式。
-- **工具调用**: 要求提供商支持 tools/function
-  calling。通常能减少正文干扰, 但不支持工具调用的模型或反代会报错或退化。
-- **格式化输出**: 要求提供商支持 OpenAI 兼容的
-  `response_format.json_schema`。通常最适合 JsonPatch 变量更新, 因为返回会被约束为结构化 JSON。
+- **Tin nhắn trò chuyện**: Khả năng tương thích tốt nhất, không yêu cầu nhà cung cấp hỗ trợ thêm tính năng nâng cao. Độ ổn định phụ thuộc vào việc mô hình có thể xuất đúng định dạng theo prompt hay không.
+- **Gọi công cụ (Tool Call)**: Yêu cầu nhà cung cấp hỗ trợ tools/function calling. Thông thường sẽ giảm thiểu sự can thiệp của nội dung hội thoại, nhưng các mô hình hoặc proxy ngược không hỗ trợ gọi công cụ sẽ báo lỗi hoặc bị suy giảm hiệu năng.
+- **Đầu ra định dạng (Structured Output)**: Yêu cầu nhà cung cấp hỗ trợ `response_format.json_schema` tương thích với OpenAI. Thường là lựa chọn tối ưu nhất cho việc cập nhật biến dạng JsonPatch, vì kết quả trả về sẽ bị ràng buộc thành một cấu trúc JSON chuẩn.
 
-如果你的渠道明确支持 `response_format.json_schema`, 优先尝试 **格式化输出**。如果不支持, 改用
-**聊天消息**；如果渠道支持 tools/function calling, 也可以尝试 **工具调用**。
+Nếu nhà cung cấp API của bạn hỗ trợ rõ ràng `response_format.json_schema`, hãy ưu tiên dùng **Đầu ra định dạng**. Nếu không hỗ trợ, hãy đổi sang **Tin nhắn trò chuyện**; nếu nhà cung cấp hỗ trợ tools/function calling, bạn cũng có thể thử **Gọi công cụ**.

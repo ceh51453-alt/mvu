@@ -1,42 +1,41 @@
-# 请求方式
+# Cách thức gửi yêu cầu (Request Method)
 
-## 请求方式有什么区别?
+## Sự khác biệt giữa các cách gửi yêu cầu là gì?
 
-### 依次请求, 失败后重试
+### Gửi tuần tự, thử lại khi thất bại
 
-这种请求方式和你不满意剧情、要求 AI 重新生成时做的一样:
+Cách gửi yêu cầu này tương tự như khi bạn không hài lòng với cốt truyện và yêu cầu AI tạo lại:
 
-- 向 AI 发送一次请求
-- 如果 AI 回复里有变量更新命令, 则用来更新变量
-- 如果没有, 则再尝试发送请求, 直到达到设定的 "请求次数"
+- Gửi một yêu cầu duy nhất tới AI.
+- Nếu phản hồi của AI có chứa lệnh cập nhật biến, hệ thống sẽ tiến hành cập nhật biến.
+- Nếu không có, hệ thống sẽ tiếp tục thử gửi yêu cầu khác cho đến khi đạt "Số lần yêu cầu" tối đa được thiết lập.
 
-### 同时请求多次
+### Gửi đồng thời nhiều yêu cầu
 
-这种请求方式会**同时向 AI 发送指定数量的请求**:
+Cách thức này sẽ **gửi đồng thời số lượng yêu cầu được chỉ định tới AI**:
 
-- 同时向 AI 发送 "请求次数" 次请求
-- 其中有一次 AI 回复里有变量更新命令, 则用来更新变量; 其他还没完成的请求将被中断
+- Gửi đồng thời "Số lần yêu cầu" tới AI.
+- Chỉ cần một trong số các phản hồi của AI chứa lệnh cập nhật biến, hệ thống sẽ dùng phản hồi đó để cập nhật và ngay lập tức hủy các yêu cầu chưa hoàn thành khác.
 
-也就是说, 它能节省你的时间.
+Nói cách khác, phương pháp này giúp bạn tiết kiệm thời gian chờ đợi.
 
-但同时发送那么多次请求, 显然会额外消耗 token. 为此, 针对 Claude 等有 token 缓存计费的模型, 你可以使用下面一种请求方式:
+Tuy nhiên, việc gửi nhiều yêu cầu đồng thời rõ ràng sẽ tiêu tốn thêm token. Vì vậy, đối với các mô hình hỗ trợ tính năng tính phí cache token (như Claude), bạn có thể sử dụng phương thức yêu cầu dưới đây:
 
-### 先请求一次, 失败后再同时请求多次
+### Gửi trước một lần, nếu thất bại mới gửi đồng thời nhiều lần
 
-顾名思义, 它先向 AI 发送一次请求, 如果失败, 则再同时请求多次.
+Đúng như tên gọi, hệ thống sẽ gửi trước một yêu cầu tới AI. Nếu thất bại (không tìm thấy lệnh cập nhật biến), hệ thống mới gửi đồng thời các yêu cầu còn lại.
 
-## 什么时候使用同时请求?
+## Khi nào nên sử dụng gửi đồng thời?
 
-如果你的模型每分钟请求次数 (rpm) 足够, 建议使用 "同时请求多次" 或 "先请求一次, 失败后再同时请求多次".
+Nếu nhà cung cấp mô hình của bạn có giới hạn số yêu cầu mỗi phút (RPM) đủ cao, chúng tôi khuyên bạn nên sử dụng "Gửi đồng thời nhiều yêu cầu" hoặc "Gửi trước một lần, nếu thất bại mới gửi đồng thời nhiều lần".
 
-## 同时请求会不会很浪费 token?
+## Gửi đồng thời có gây lãng phí nhiều token không?
 
-其实无论 "同时请求多次" 还是 "先请求一次, 失败后再同时请求多次" 一般都不会很浪费 token, 因为额外模型解析只会使用以下提示词:
+Thực tế, dù là "Gửi đồng thời nhiều yêu cầu" hay "Gửi trước một lần, nếu thất bại mới gửi đồng thời nhiều lần" thì nhìn chung cũng không gây lãng phí nhiều token, vì quá trình phân tích bằng mô hình phụ chỉ sử dụng các prompt sau:
 
-- 名字里有 `[mvu_update]` 的世界书条目
-- 名字里既没有 `[mvu_plot]` 也没有 `[mvu_update]` 的世界书条目
-- **仅最后两楼消息**
-- (如果勾选了 "发送预设") 预设里的提示词
+- Các mục Lorebook có tên chứa `[mvu_update]`
+- Các mục Lorebook không chứa cả `[mvu_plot]` lẫn `[mvu_update]`
+- **Chỉ 2 tin nhắn cuối cùng** trong lịch sử trò chuyện
+- (Nếu tích chọn "Gửi preset") Các prompt trong preset hiện tại
 
-游玩酒馆时,
-token 占用最多的是你的消息记录, 而额外模型解析只会使用最后两楼, 因此只要角色卡作者在世界书设计得足够合理, 批量请求就不会太浪费 token.
+Khi chơi trên SillyTavern, phần tiêu tốn nhiều token nhất là toàn bộ lịch sử tin nhắn của bạn. Trong khi đó, việc phân tích bằng mô hình phụ chỉ sử dụng 2 tin nhắn cuối cùng. Do đó, miễn là tác giả thẻ nhân vật thiết kế Lorebook hợp lý, việc gửi yêu cầu hàng loạt sẽ không gây lãng phí quá nhiều token.

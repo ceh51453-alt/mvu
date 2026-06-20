@@ -688,7 +688,7 @@ export async function updateVariables(
     let error_info: { title: string; content: string } | undefined;
     let current_command: Command | undefined;
     const outError = function (content: string) {
-        const title = `发生变量更新错误, 可能需要重Roll: ${current_command?.full_match}`;
+        const title = `Lỗi cập nhật biến, có thể cần Reroll: ${current_command?.full_match}`;
         console.warn(`${title}\n${content}`);
         error_info = {
             title: `[MVU]${title}`,
