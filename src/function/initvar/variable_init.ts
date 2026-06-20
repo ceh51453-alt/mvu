@@ -28,8 +28,8 @@ export async function initCheck() {
 
     try {
         if (SillyTavern.chat.length === 0) {
-            console.error('不存在任何一条消息，退出');
-            toastr.error('需要有开场白才能初始化变量', '[MVU]变量初始化失败');
+            console.error('Không có bất kỳ tin nhắn nào, thoát');
+            toastr.error('Cần phải có lời thoại mở đầu để khởi tạo biến', '[MVU] Khởi tạo biến thất bại');
             return;
         }
         variables = getLastValidVariable(getLastMessageId() + 1) ?? createEmptyGameData();
@@ -197,12 +197,12 @@ export async function initCheck() {
         if (useDataStore().settings.通知.变量初始化成功) {
             // 输出构建信息
             toastr.info(
-                `有新的世界书初始化变量被加载，当前使用世界书:<br>${Object.entries(
+                `Đã tải biến khởi tạo từ Lorebook mới, Lorebook hiện đang sử dụng:<br>${Object.entries(
                     variables.initialized_lorebooks ?? {}
                 )
                     .map(([key, value]) => `- ${key}: ${JSON.stringify(value)}`)
                     .join('<br>')}`,
-                '[MVU]变量初始化成功',
+                '[MVU] Khởi tạo biến thành công',
                 {
                     escapeHtml: false,
                 }
@@ -286,7 +286,7 @@ export async function loadInitVarData(
                         console.error(`解析世界书条目'${entry.comment}'失败: ${parseError}`);
                         toastr.error(
                             parseError.message,
-                            `[MVU] 解析世界书条目'${entry.comment}'失败`,
+                            `[MVU] Phân tích mục Lorebook '${entry.comment}' thất bại`,
                             {
                                 timeOut: 5000,
                             }

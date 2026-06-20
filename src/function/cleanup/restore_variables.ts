@@ -30,8 +30,8 @@ export async function restoreVariables() {
     if (snapshot_message_id === -1) {
         // 无法恢复
         toastr.warning(
-            `在 0 ~ ${last_20th_message_id} 层找不到有效的变量信息, 无法进行楼层变量恢复`,
-            '[MVU]恢复旧楼层变量'
+            `Không tìm thấy thông tin biến hợp lệ từ tầng 0 ~ ${last_20th_message_id}, không thể khôi phục biến các tầng`,
+            '[MVU] Khôi phục biến tầng cũ'
         );
         return;
     }

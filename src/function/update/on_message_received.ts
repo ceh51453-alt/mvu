@@ -39,12 +39,12 @@ export async function onMessageReceived(
     }
 
     if (SillyTavern.chat.length <= 1) {
-        console.log('[MVU] 对第一层永不进行额外模型解析');
+        console.log('[MVU] Không bao giờ thực hiện phân tích mô hình phụ đối với tầng đầu tiên');
         return;
     }
 
     if (!force && store.settings.额外模型解析配置.启用自动请求 === false) {
-        console.log('[MVU] 不自动触发额外模型解析');
+        console.log('[MVU] Không tự động kích hoạt phân tích mô hình phụ');
         return;
     }
 
@@ -65,8 +65,8 @@ export async function onMessageReceived(
         );
     } else {
         toastr.error(
-            '建议调整变量更新方式, 「输入框左下角魔棒-日志查看器」可查看具体情况',
-            '[MVU额外模型解析]变量更新失败'
+            'Khuyên dùng điều chỉnh phương thức cập nhật biến, xem chi tiết tại "Trình xem nhật ký" (biểu tượng đũa phép ở góc dưới bên trái ô nhập liệu)',
+            '[MVU Phân tích Mô hình Phụ] Cập nhật biến thất bại'
         );
     }
     await handleVariablesInMessage(message_id);

@@ -18,8 +18,8 @@ export async function filterEntries(lores: {
     }
     if (store.settings.额外模型解析配置.应答格式 === '工具调用' && !isFunctionCallingSupported()) {
         toastr.warning(
-            '当前 TavernHelper 版本或 预设/API 不支持工具调用，已退化回 `随AI输出`',
-            '[MVU]无法使用工具调用',
+            'Phiên bản TavernHelper hiện tại hoặc Preset/API không hỗ trợ gọi công cụ (tool call), đã tự động hạ cấp về "Theo đầu ra AI"',
+            '[MVU] Không thể sử dụng gọi công cụ',
             {
                 timeOut: 2000,
             }
