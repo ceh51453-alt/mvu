@@ -26,8 +26,7 @@ export function applyExtraModelRequestOverrides(generate_data: Record<string, an
         // If we have explicit preset overrides (from "使用其他预设"), apply them all.
         if (overrides.max_tokens !== undefined) {
             generate_data.max_tokens = overrides.max_tokens;
-            generate_data.max_completion_tokens =
-                overrides.max_completion_tokens ?? overrides.max_tokens;
+            delete generate_data.max_completion_tokens;
         }
 
         const override_keys = [
@@ -47,12 +46,13 @@ export function applyExtraModelRequestOverrides(generate_data: Record<string, an
             }
         }
     } else {
-        // If we don't have preset overrides, ONLY override max_tokens and max_completion_tokens
+        // If we don't have preset overrides, ONLY override max_tokens
         // using the MVU panel configuration to prevent truncation.
+        // We delete max_completion_tokens so that the relay server does not strip max_tokens.
         const max_tokens = store.settings.额外模型解析配置.最大回复token数;
         if (max_tokens !== undefined) {
             generate_data.max_tokens = max_tokens;
-            generate_data.max_completion_tokens = max_tokens;
+            delete generate_data.max_completion_tokens;
         }
     }
 }
